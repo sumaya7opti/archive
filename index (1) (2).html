@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Senpai–Kohai Archive</title>
+<style>
+:root{--ink:#24344f;--blue:#7891a8;--paper:#faf6ec;--desk:#d9d5cd;--mark:#b8862f}
+*{box-sizing:border-box}body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.6 Georgia,serif}
+main{max-width:680px;margin:auto;padding:12px}
+.sheet{background:var(--paper) repeating-linear-gradient(transparent 0 31px,#7891a822 31px 32px);border-left:10px solid var(--ink);border-radius:3px 12px 12px 3px;padding:20px;box-shadow:0 8px 24px #24344f33}
+.turn{animation:turn .45s ease}@keyframes turn{from{transform:perspective(900px) rotateY(-14deg);opacity:.2}}
+button,input,textarea,select{font:inherit;color:var(--ink);min-height:44px;border:1px solid var(--blue);border-radius:6px;background:#fff;padding:6px 12px;max-width:100%}
+button{cursor:pointer}.go{background:var(--ink);color:#fff}textarea,.wide{width:100%}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}article{border-top:1px solid var(--blue);padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+img,canvas,audio{max-width:100%}canvas{background:#fff;border:1px solid var(--blue);touch-action:none;width:100%}
+small{color:#526378}details{margin:10px 0}summary{cursor:pointer;min-height:36px}
+#confetti i{position:fixed;top:-12px;width:8px;height:12px;animation:fall 4s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(600deg)}}
+[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.turn{animation:none}#confetti{display:none}}
+</style></head><body><main>
+<section id="hello" class="sheet" hidden><div id="confetti"></div><h1>HAPPY BIRTHDAY, SENPAI!</h1>
+<p>Another year, another chapter, another collection of little things.</p>
+<p>This is a tiny corner of the internet for photographs, random thoughts, ridiculous drawings, voice notes, unfinished stories, unexpected questions and occasional nonsense.</p>
+<p>No daily targets. No deadlines. No pressure to fill every page.</p><p>Just turn a page and see what happens.</p><p>From your Kohai.</p>
+<button class="go" id="enter">Enter the Archive</button> <button id="skip">Skip animation</button></section>
+<section id="login" class="sheet" hidden><h1>The Senpai–Kohai Archive</h1>
+<input id="email" class="wide" type="email" placeholder="Email" autocomplete="username"><p><input id="pw" class="wide" type="password" placeholder="Password" autocomplete="current-password"></p><button class="go" id="signin">Sign in</button> <button id="signup">Create my account</button><p><small>First time? Enter your own email, choose a password, then tap Create my account.</small></p></section>
+<section id="app" hidden><h2>The Senpai–Kohai Archive</h2><small>100 pages. Countless little things. A collection of moments.</small>
+<nav><button id="prev">Previous</button><button id="next">Next</button><button class="go" id="rand">Surprise page</button><button id="toc">Contents</button><button id="marks">Bookmarks</button><button id="week">This week</button><button id="backup">Export text</button><button id="out">Sign out</button></nav>
+<input id="search" class="wide" placeholder="Search pages and entries, or type a page number">
+<div id="list" class="sheet" hidden></div>
+<div id="page" class="sheet"><small id="num"></small> <button id="mark"></button><h3 id="title"></h3><p id="prompt"></p>
+<label>Date <input type="date" id="day"></label><div id="entries"></div>
+<textarea id="text" rows="4" placeholder="Write anything. Paste a song or video link too."></textarea>
+<nav><button class="go" id="save">Save entry</button><button id="task">Add as to-do</button><button id="dice">Roll an activity</button></nav><small id="status" role="status"></small>
+<details><summary>Add a photo</summary><input type="file" id="photo" accept="image/jpeg,image/png,image/webp" multiple></details>
+<details><summary>Draw</summary><nav><input type="color" id="color" value="#24344f"><input type="range" id="size" min="1" max="30" value="4" aria-label="Brush size"><button id="erase">Eraser</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear">Clear</button></nav><canvas id="pad" width="800" height="600"></canvas><nav><button class="go" id="savedraw">Save drawing</button><button id="dl">Download</button></nav></details>
+<details><summary>Record a voice note</summary><nav><button id="rec">Record</button><button id="pause">Pause</button><button id="stop">Stop</button></nav><audio id="preview" controls hidden></audio><button class="go" id="upvoice" hidden>Save voice note</button></details>
+</div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>
